@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Ejlal Shah — Cybersecurity Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0c10;
+  --surface:#10141c;
+  --surface2:#161b27;
+  --accent:#00e5a0;
+  --accent2:#0077ff;
+  --text:#e8eaf0;
+  --muted:#6b7280;
+  --border:#1e2433;
+  --mono:'Space Mono',monospace;
+  --sans:'Sora',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;max-width:1100px;margin:0 auto}
+
+/* Sidebar */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:2.5rem 1.75rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:0}
+.avatar-ring{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:2px;margin-bottom:1.25rem}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.4rem;color:var(--accent);letter-spacing:-2px}
+.sidebar-name{font-size:1.15rem;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:0.35rem}
+.sidebar-role{font-family:var(--mono);font-size:0.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:3px;margin-bottom:2rem}
+.divider{height:1px;background:var(--border);margin:1.25rem 0}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;align-items:flex-start;gap:0.75rem}
+.contact-icon{width:32px;height:32px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem}
+.contact-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px}
+.contact-val{font-size:0.78rem;color:var(--text);word-break:break-all}
+.contact-val a{color:var(--text);text-decoration:none}
+.contact-val a:hover{color:var(--accent)}
+.social-row{display:flex;gap:0.5rem;margin-top:auto;padding-top:1.5rem}
+.social-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;text-decoration:none;color:var(--muted);font-size:0.85rem}
+.social-btn:hover{border-color:var(--accent);color:var(--accent)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);display:inline-block;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+/* Main */
+.main{padding:2.5rem 2.5rem 4rem;overflow-y:auto}
+
+/* Nav */
+.nav{display:flex;gap:0;margin-bottom:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:4px;width:fit-content}
+.nav-btn{padding:0.5rem 1.5rem;border:none;background:none;cursor:pointer;font-family:var(--sans);font-size:0.82rem;font-weight:600;color:var(--muted);border-radius:7px;transition:all 0.2s;letter-spacing:0.5px}
+.nav-btn.active{background:var(--surface2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.4)}
+
+/* Sections */
+.page{display:none}
+.page.active{display:block}
+.section-title{font-family:var(--mono);font-size:0.65rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+h2.page-heading{font-size:2rem;font-weight:700;color:var(--text);margin-bottom:2rem;line-height:1.1}
+h2.page-heading span{color:var(--accent)}
+
+/* About text */
+.about-text p{font-size:0.88rem;line-height:1.85;color:#9ca3b0;margin-bottom:1rem}
+.about-text p:last-child{margin-bottom:0}
+
+/* Services grid */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all 0.25s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.25s}
+.service-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.service-card:hover::before{opacity:1}
+.service-num{font-family:var(--mono);font-size:0.6rem;color:var(--accent);margin-bottom:0.75rem;letter-spacing:2px}
+.service-name{font-size:0.9rem;font-weight:600;margin-bottom:0.4rem}
+.service-desc{font-size:0.76rem;color:var(--muted);line-height:1.6}
+
+/* Timeline */
+.timeline-section{margin-bottom:2.5rem}
+.timeline-heading{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem}
+.timeline-icon{width:36px;height:36px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.timeline-heading h3{font-size:1rem;font-weight:600}
+.timeline-list{list-style:none;position:relative;padding-left:1.5rem}
+.timeline-list::before{content:'';position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:1.75rem;padding-left:1.25rem}
+.timeline-item::before{content:'';position:absolute;left:-1.55rem;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent2);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--accent2)}
+.timeline-item:last-child{margin-bottom:0}
+.tl-title{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:0.2rem}
+.tl-date{font-family:var(--mono);font-size:0.65rem;color:var(--accent);margin-bottom:0.5rem;display:inline-block}
+.tl-desc{font-size:0.78rem;color:var(--muted);line-height:1.65}
+
+/* Skills */
+.skills-grid{display:flex;flex-direction:column;gap:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem}
+.skill-name{font-size:0.82rem;font-weight:600}
+.skill-pct{font-family:var(--mono);font-size:0.72rem;color:var(--accent)}
+.skill-bar-bg{height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1s ease}
+
+/* Glitch header effect */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page.active .service-card{animation:fadeUp 0.4s ease both}
+.page.active .service-card:nth-child(1){animation-delay:.05s}
+.page.active .service-card:nth-child(2){animation-delay:.1s}
+.page.active .service-card:nth-child(3){animation-delay:.15s}
+.page.active .service-card:nth-child(4){animation-delay:.2s}
+
+/* Tag chips */
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem}
+.chip{font-family:var(--mono);font-size:0.6rem;padding:3px 8px;border-radius:4px;background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);color:var(--accent);letter-spacing:0.5px}
+
+/* Scanline overlay */
+.scanline{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="avatar-ring">
+      <div class="avatar-inner">SES</div>
+    </div>
+    <div class="sidebar-name">Syed Ejlal Shah</div>
+    <div class="sidebar-role"><span class="status-dot"></span>Cybersecurity Analyst</div>
+
+    <ul class="contact-list">
+      <li class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:ejlalshah12@gmail.com">ejlalshah12@gmail.com</a></div>
+        </div>
+      </li>
+      <li class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val"><a href="tel:+971568189065">+971 56 818 9065</a></div>
+        </div>
+      </li>
+      <li class="contact-item">
+        <div class="contact-icon">◎</div>
+        <div>
+          <div class="contact-label">Birthday</div>
+          <div class="contact-val">December 3, 2005</div>
+        </div>
+      </li>
+      <li class="contact-item">
+        <div class="contact-icon">⌖</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Sharjah, UAE</div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <div class="social-row">
+      <a href="#" class="social-btn" title="Facebook">f</a>
+      <a href="#" class="social-btn" title="Twitter">✕</a>
+      <a href="#" class="social-btn" title="Instagram">◈</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showPage('about',this)">About</button>
+      <button class="nav-btn" onclick="showPage('resume',this)">Resume</button>
+    </nav>
+
+    <!-- ABOUT -->
+    <article class="page active" id="about">
+      <h2 class="page-heading">About <span>me</span></h2>
+
+      <p class="section-title">bio</p>
+      <div class="about-text">
+        <p>I am Syed Ejlal Shah, an aspiring cybersecurity professional originally from Islamabad, Pakistan, and raised in the UAE. Having completed my university final-year requirements and awaiting graduation, I am actively seeking opportunities to begin my career in Cybersecurity and IT.</p>
+        <p>With two years of experience in sales and event-based roles, I bring strong communication, customer service, and problem-solving skills alongside technical expertise — including Python development, full-stack development, and hands-on cybersecurity learning through TryHackMe.</p>
+        <p>I have built projects such as an AI-based network anomaly detector and a personal AI assistant inspired by Jarvis, reflecting my passion for automation and security innovation.</p>
+      </div>
+
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Full-Stack Dev</span><span class="chip">Network Security</span><span class="chip">TryHackMe</span><span class="chip">AI / ML</span><span class="chip">Graphic Design</span>
+      </div>
+
+      <div class="divider" style="margin:2rem 0"></div>
+
+      <p class="section-title">what i'm doing</p>
+      <div class="services">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <div class="service-name">Web Design</div>
+          <div class="service-desc">Modern, high-quality design crafted at a professional level with attention to UX.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <div class="service-name">Web Development</div>
+          <div class="service-desc">Full-stack development using current frameworks and best practices.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <div class="service-name">Mobile Apps</div>
+          <div class="service-desc">Professional cross-platform applications for iOS and Android.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <div class="service-name">Graphic Design</div>
+          <div class="service-desc">Creative visuals including social media graphics, posters, and digital artwork.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- RESUME -->
+    <article class="page" id="resume">
+      <h2 class="page-heading">My <span>Resume</span></h2>
+
+      <div class="timeline-section">
+        <div class="timeline-heading">
+          <div class="timeline-icon">🎓</div>
+          <h3>Education</h3>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <div class="tl-title">Capital University College</div>
+            <div class="tl-date">2023 — 2026</div>
+            <div class="tl-desc">BSc (Hons) Computing</div>
+          </li>
+          <li class="timeline-item">
+            <div class="tl-title">Pakistan Islamia Higher Secondary School</div>
+            <div class="tl-date">2021 — 2023</div>
+            <div class="tl-desc">Grade 12 — Secondary Education</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="divider" style="margin:2rem 0"></div>
+
+      <div class="timeline-section">
+        <div class="timeline-heading">
+          <div class="timeline-icon">💼</div>
+          <h3>Experience</h3>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <div class="tl-title">Telesales Executive</div>
+            <div class="tl-date">Jan 2026 — Apr 2026</div>
+            <div class="tl-desc">Handled outbound and inbound sales calls to promote brokerage services, generated leads, assisted clients with account onboarding, maintained customer relationships, and achieved sales targets while updating CRM records.</div>
+          </li>
+          <li class="timeline-item">
+            <div class="tl-title">Sales Promoter — Canon Products</div>
+            <div class="tl-date">Aug 2023 — Sep 2023</div>
+            <div class="tl-desc">Engaged retail-floor customers to promote Canon products, tailoring recommendations based on customer needs. Demonstrated product features in a clear, engaging way to drive understanding and trust.</div>
+          </li>
+          <li class="timeline-item">
+            <div class="tl-title">Freelance Graphic Designer</div>
+            <div class="tl-date">2020 — Present</div>
+            <div class="tl-desc">Designing creative visuals as a personal hobby — social media graphics, posters, and digital artwork. Continuously improving in layout design, color theory, and visual storytelling.</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="divider" style="margin:2rem 0"></div>
+
+      <p class="section-title">skills</p>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Web Design</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Graphic Design</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Programming</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-header"><span class="skill-name">Cybersecurity</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
